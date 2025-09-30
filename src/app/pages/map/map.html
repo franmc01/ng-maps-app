@@ -1,0 +1,15 @@
+<div #map class="map-container"></div>
+
+<div class="map-controls">
+  <label for="zoom-range" class="controls-label">Zoom: {{ zoomLevel() }}</label>
+  <input
+    id="zoom-range"
+    type="range"
+    min="1"
+    max="20"
+    [value]="zoomLevel()"
+    class="range range-success"
+    (input)="handleZoomLevel(zoomRange.value)"
+    #zoomRange
+  />
+</div>
