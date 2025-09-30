@@ -1,7 +1,7 @@
 <div #map class="map-container"></div>
 
 <div class="map-controls">
-  <label for="zoom-range" class="controls-label">Zoom: {{ zoomLevel() }}</label>
+  <label for="zoom-range" class="controls-label">Zoom: {{ zoomLevel() | number: '1.0-0' }}</label>
   <input
     id="zoom-range"
     type="range"

@@ -2,3 +2,8 @@
 @use "tailwindcss";
 
 @plugin "daisyui";
+
+div.map-container {
+  width: 100%;
+  height: calc(100vh - 115px);
+}

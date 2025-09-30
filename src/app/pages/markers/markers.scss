@@ -1,0 +1,14 @@
+/* Ensure long coordinate strings wrap and break inside the sidebar */
+.marker-coords {
+	display: inline-block;
+	max-width: 100%;
+	white-space: normal; /* allow wrapping */
+	overflow-wrap: anywhere; /* break long words/strings */
+	word-break: break-word;
+}
+
+/* Optional: make the tooltip text selectable */
+.marker-coords[title] {
+	cursor: help;
+}
+

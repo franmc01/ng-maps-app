@@ -1,10 +1,11 @@
 import { Component, viewChild, AfterViewInit, ElementRef, signal, effect } from '@angular/core';
 import mapboxgl from 'mapbox-gl';
 import { environment } from '../../../environments/environment';
+import { DecimalPipe } from '@angular/common';
 
 @Component({
   selector: 'app-map',
-  imports: [],
+  imports: [DecimalPipe],
   templateUrl: './map.html',
   styleUrl: './map.scss',
 })
@@ -12,7 +13,8 @@ export class Map implements AfterViewInit {
   private readonly divElement = viewChild<ElementRef>('map');
   private readonly accessToken = environment.MAPBOX_KEY;
   private readonly map = signal<mapboxgl.Map | null>(null);
-  protected readonly zoomLevel = signal<number>(2);
+  protected readonly zoomLevel = signal<number>(1);
+  protected readonly coordinates = signal<{ lng: number; lat: number }>({ lng: -75.591, lat: 6.244 });
 
   zoomEffect = effect(() => {
     if (!this.map()) return;
@@ -28,7 +30,7 @@ export class Map implements AfterViewInit {
     const map = new mapboxgl.Map({
       container,
       style: 'mapbox://styles/mapbox/streets-v12',
-      center: [-74.5, 40],
+      center: this.coordinates(),
       zoom: this.zoomLevel(),
     });
 
@@ -43,16 +45,16 @@ export class Map implements AfterViewInit {
 
     map.on('moveend', () => {
       const center = map.getCenter();
-      // this.coordinates.set(center);
+      this.coordinates.set(center);
     });
 
     map.on('load', () => {
       console.log('Map loaded');
     });
 
-    // map.addControl(new mapboxgl.FullscreenControl());
-    // map.addControl(new mapboxgl.NavigationControl());
-    // map.addControl(new mapboxgl.ScaleControl());
+    map.addControl(new mapboxgl.FullscreenControl());
+    map.addControl(new mapboxgl.NavigationControl());
+    map.addControl(new mapboxgl.ScaleControl());
 
     this.map.set(map);
   }
